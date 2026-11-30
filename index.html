@@ -7,7 +7,6 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#0a0e17">
 <title>SpeedCoach OC Pro</title>
-  HTML
 <link rel="manifest" href="manifest.json">
 <style>
   :root {
@@ -1354,11 +1353,14 @@
   });
 
   // Init
-  JavaScript
-if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("sw.js");
-}
   updateSensUI();
+
+  // Register Service Worker for Chrome PWA installability
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js").catch((err) => {
+      console.warn("SW registration failed:", err);
+    });
+  }
 })();
 </script>
 </body>
